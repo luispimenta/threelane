@@ -108,7 +108,14 @@ export function RecorderView({ onExit, onOpenInEditor }: Props) {
     let cancelled = false;
     navigator.mediaDevices
       .getUserMedia({
-        video: { deviceId: camId ? { exact: camId } : undefined },
+        // Without an explicit size Chromium falls back to 640x480. `ideal`
+        // (not `exact`) lets lower-res webcams use their closest mode.
+        video: {
+          deviceId: { exact: camId },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+          frameRate: { ideal: 30 },
+        },
         audio: false,
       })
       .then((s) => {

@@ -59,6 +59,9 @@ function pickMime(kind: 'video' | 'audio'): string {
   throw new Error(`no supported MediaRecorder mime for ${kind}`);
 }
 
+/** Chromium's default bitrate is too low for a clean 1080p camera track. */
+const CAM_VIDEO_BITS_PER_SECOND = 12_000_000;
+
 interface UseRecordingSessionOptions {
   /** Called at start+stop to figure out which phones should participate. */
   getReadyCompanionIds?: () => string[];
@@ -100,7 +103,12 @@ export function useRecordingSession(opts: UseRecordingSessionOptions = {}) {
     ): TrackRuntime => {
       const mimeType = pickMime(hasAudio ? 'video' : kind === 'laptop-mic' ? 'audio' : 'video');
       // Note: laptop-mic is audio-only, others are video-only per plan §4.1.
-      const rec = new MediaRecorder(stream, { mimeType });
+      const rec = new MediaRecorder(stream, {
+        mimeType,
+        ...(kind === 'laptop-cam' && {
+          videoBitsPerSecond: CAM_VIDEO_BITS_PER_SECOND,
+        }),
+      });
       const runtime: TrackRuntime = {
         kind,
         stream,
