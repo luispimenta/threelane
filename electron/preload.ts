@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
+import { version } from '../package.json';
 
 /**
  * Renderer-facing API. The renderer never imports electron directly —
@@ -6,7 +7,7 @@ import { contextBridge, ipcRenderer } from 'electron';
  */
 contextBridge.exposeInMainWorld('threelane', {
   platform: 'electron' as const,
-  version: '0.1.0',
+  version,
   recorder: {
     listScreenSources: () => ipcRenderer.invoke('recorder:listScreenSources'),
     startProject: () => ipcRenderer.invoke('recorder:startProject'),

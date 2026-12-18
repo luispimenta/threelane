@@ -5,6 +5,7 @@ import { platform } from '@/platform';
 import { RecorderView } from '@/recorder/RecorderView';
 import { EditorView } from '@/editor/EditorView';
 import { OpenProjectDialog } from '@/editor/OpenProjectDialog';
+import { version } from '../package.json';
 
 type View =
   | { kind: 'home' }
@@ -79,7 +80,7 @@ export default function App() {
           </p>
         </div>
         <div className="ml-auto text-xs text-muted-foreground font-mono">
-          v0.1.0 · {platform.kind === 'electron' ? 'desktop' : 'browser'}
+          v{version} · {platform.kind === 'electron' ? 'desktop' : 'browser'}
         </div>
       </header>
 
