@@ -85,7 +85,8 @@ function wireMediaPermissions() {
       if (
         permission === 'media' ||
         permission === 'mediaKeySystem' ||
-        permission === 'display-capture'
+        permission === 'display-capture' ||
+        permission === 'clipboard-sanitized-write'
       ) {
         return callback(true);
       }
@@ -93,7 +94,11 @@ function wireMediaPermissions() {
     },
   );
   session.defaultSession.setPermissionCheckHandler((_wc, permission) => {
-    return permission === 'media' || permission === 'mediaKeySystem';
+    return (
+      permission === 'media' ||
+      permission === 'mediaKeySystem' ||
+      permission === 'clipboard-sanitized-write'
+    );
   });
 }
 

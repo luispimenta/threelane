@@ -5,6 +5,7 @@ import { platform } from '@/platform';
 import { RecorderView } from '@/recorder/RecorderView';
 import { EditorView } from '@/editor/EditorView';
 import { OpenProjectDialog } from '@/editor/OpenProjectDialog';
+import { CopyPathButton } from '@/CopyPathButton';
 import { version } from '../package.json';
 
 type View =
@@ -276,6 +277,10 @@ function RecentRow({
         <span className="text-[11px] text-muted-foreground whitespace-nowrap">
           {formatRelative(project.createdAtMs)}
         </span>
+        <CopyPathButton
+          path={project.location}
+          className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+        />
         <button
           type="button"
           aria-label="Delete project"

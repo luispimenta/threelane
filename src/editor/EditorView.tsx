@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Download, Loader2 } from 'lucide-react';
+import { CopyPathButton } from '@/CopyPathButton';
 import { platform } from '@/platform';
 import type { TrackKind } from '@/platform';
 import { cn } from '@/lib/utils';
@@ -275,6 +276,9 @@ export function EditorView({ projectId, onExit }: Props) {
           <div className="text-xs text-muted-foreground font-mono truncate max-w-[28rem] hidden md:block">
             {editor.project.location}
           </div>
+          {platform.kind === 'electron' && editor.project.location && (
+            <CopyPathButton path={editor.project.location} className="-ml-2" />
+          )}
         </div>
         <div className="ml-auto flex items-center gap-3">
           {exportState.kind === 'done' && (
